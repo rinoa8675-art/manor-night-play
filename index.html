@@ -44,7 +44,7 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 #cross.hit{background:#ff3a28}
 #cross.bow.ads{width:44px;height:44px;margin:-22px;border-width:1.5px;opacity:.7}
 .aimdot{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #000;font-size:13px;line-height:1;white-space:nowrap;color:#fff;text-indent:20px;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000;opacity:0;will-change:transform}
-.aimdot.head{border-color:#ff3a28;background:rgba(255,58,40,.5)}.aimdot.body{border-color:#ffe14a}.aimdot.chand{border-color:#ff9a2a;background:rgba(255,154,42,.4)}.aimdot.empty{border-style:dashed;opacity:.5}
+.aimdot.head{border-color:#ff3a28;background:rgba(255,58,40,.5)}.aimdot.body{border-color:#ffe14a}.aimdot.chand{border-color:#ff9a2a;background:rgba(255,154,42,.4)}.aimdot.shield{border-color:#9fb6d8;background:rgba(159,182,216,.45)}.aimdot.empty{border-style:dashed;opacity:.5}
 .hint{position:absolute;left:0;top:0;padding:2px 9px 0;font-size:13.5px;line-height:1.3;color:#111;background:#ffe14a;border:2.5px solid #000;border-radius:4px;box-shadow:2px 3px 0 #000;white-space:nowrap;transform-origin:50% 100%;will-change:transform,opacity}
 .hint:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top:7px solid #000;border-bottom:0}
 #toast{position:absolute;left:50%;bottom:22%;transform:translateX(-50%) skew(-6deg);background:#16182a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:2px 14px 0;font-size:16px;opacity:0;transition:opacity .2s}
@@ -53,6 +53,19 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 .banner.show{opacity:1;transform:translate(-50%,0) skew(-6deg) scale(1)}
 .banner b{display:block;font-size:26px;font-weight:400}.banner i{display:block;font-style:normal;font-size:14px;color:#444;margin-top:-3px}
 .banner.red{background:#ff3a28;color:#fff}.banner.red i{color:#ffd9d0}.banner.yel{background:#ffe14a}
+.rip{position:absolute;left:0;top:0;border:3.5px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.4);will-change:transform,opacity;opacity:0}
+/* 보스 등장: 위아래 검은 띠와 큰 이름만 */
+#cine{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5}
+#cine.on{opacity:1}
+#cine i{position:absolute;left:0;right:0;height:14%;background:#000}#cine i:first-child{top:0}#cine i:nth-child(2){bottom:0}
+#cine.on i:first-child{animation:cbt .2s ease-out both}#cine.on i:nth-child(2){animation:cbb .2s ease-out both}
+@keyframes cbt{from{transform:translateY(-100%)}to{transform:none}}@keyframes cbb{from{transform:translateY(100%)}to{transform:none}}
+#cine div{position:absolute;left:calc(5% + env(safe-area-inset-left));bottom:17%;padding:8px 46px 2px 30px;transform:rotate(-4deg)}
+#cine div:before{content:"";position:absolute;inset:0;background:#b8101a;clip-path:polygon(0 22%,6% 6%,31% 11%,58% 0,83% 8%,100% 3%,95% 38%,99% 66%,90% 92%,62% 87%,37% 100%,12% 90%,3% 96%,1% 58%);animation:cbr .22s .12s cubic-bezier(.2,.9,.3,1) both}
+@keyframes cbr{from{transform:scaleX(0);transform-origin:0 50%}to{transform:none;transform-origin:0 50%}}
+#cineName{position:relative;display:block;font-weight:400;font-size:clamp(38px,15vh,88px);line-height:1.05;letter-spacing:2px;text-shadow:3px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000;animation:cnm .2s .2s both}
+@keyframes cnm{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+#hud.cine,#fx.cine{opacity:0}
 #hurt{position:absolute;inset:0;box-shadow:inset 0 0 90px 30px rgba(255,20,10,.85);opacity:0}
 #hurt.on{animation:hurt .5s ease-out}
 @keyframes hurt{0%{opacity:1}100%{opacity:0}}
@@ -69,6 +82,8 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 #hideov.screen{background:linear-gradient(90deg,#1c1410 0 30%,rgba(28,20,16,0) 34%)}
 #hidelbl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:15px;opacity:0;transition:opacity .25s}
 #hidelbl.on{opacity:1}
+#prog{position:absolute;left:50%;top:62%;width:170px;height:22px;margin-left:-85px;background:#16182a;border:3px solid #000;box-shadow:3px 3px 0 #000;transform:skew(-8deg);opacity:0;transition:opacity .12s;overflow:hidden}
+#prog.on{opacity:1}#prog.pull i{background:#e0862a}#prog i{position:absolute;inset:0;background:#2fbf62;transform-origin:0 50%;transform:scaleX(0)}#prog span{position:absolute;inset:0;text-align:center;font-size:13.5px;line-height:18px;text-shadow:0 1.5px 0 #000,0 0 3px #000}
 /* 조작 */
 #stick{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(10,12,24,.25);opacity:0;transition:opacity .15s;left:120px;top:70%}
 #stick.on{opacity:1}#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:2px 3px 0 #000}
@@ -94,19 +109,51 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 #miniwrap{transition:opacity .25s;position:absolute;right:calc(12px + env(safe-area-inset-right));top:52px;border:3px solid #000;box-shadow:3px 3px 0 #000;background:rgba(8,10,20,.45);line-height:0;pointer-events:none;opacity:.9}
 #minilbl{position:absolute;left:4px;bottom:2px;font-size:11px;line-height:1}
 #bMute{left:auto;right:calc(12px + env(safe-area-inset-right));top:10px;width:36px;height:36px;font-size:12px;opacity:.8}
-/* 컷 패널 */
-.panels{z-index:3;pointer-events:none;position:absolute;right:calc(14px + env(safe-area-inset-right));top:54px;width:44%;height:38%;transition:opacity .35s,transform .35s}
-.panels.out{opacity:0;transform:translateX(30px)}
-.pn{position:absolute;border:4px solid #000;background:#fff;box-shadow:5px 5px 0 rgba(0,0,0,.85);outline:3px solid #fff;animation:pin .16s cubic-bezier(.2,1.5,.4,1) both}
-.pn0{left:0;top:0;width:36%;height:56%;transform:rotate(-3deg);animation-delay:.02s}
-.pn1{left:31%;top:10%;width:36%;height:56%;transform:rotate(2deg);animation-delay:.2s}
-.pn2{left:60%;top:22%;width:40%;height:62%;transform:rotate(-1.5deg);animation-delay:.46s}
+/* 1일차 밤 연습과 처음 만난 기믹 설명 */
+#guide{position:absolute;left:50%;top:48px;transform:translateX(-50%);max-width:min(400px,50%);padding:4px 16px 4px;background:#fff;color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;text-align:center;opacity:0;transition:opacity .18s;pointer-events:none}
+#guide.on{opacity:1}#guide b{position:absolute;left:-26px;top:-15px;padding:1px 8px 0;font-weight:400;font-size:13px;background:#b8101a;color:#fff;border:2.5px solid #000;transform:rotate(-5deg)}#guide b:empty{display:none}
+#guide span{display:block;font-size:19px;line-height:1.2;word-break:keep-all}#guide i{display:block;font-style:normal;font-size:13.5px;line-height:1.25;color:#4a4a55;word-break:keep-all;margin-top:1px}
+#guide.tip{background:#ffe14a}#guide.tip i{color:#3a3420}
+#guide.pop{animation:gpop .22s cubic-bezier(.2,1.5,.4,1)}@keyframes gpop{from{transform:translateX(-50%) scale(.86)}to{transform:translateX(-50%) scale(1)}}
+.way{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform,opacity;transition:opacity .15s}
+.way i{position:absolute;left:-15px;top:-30px;width:30px;height:30px;transform-origin:50% 50%;animation:wayb .5s infinite alternate ease-in-out}
+.way i:before{content:"";position:absolute;inset:0;background:#000;clip-path:polygon(50% 100%,0 34%,28% 34%,28% 0,72% 0,72% 34%,100% 34%)}.way i:after{content:"";position:absolute;inset:0;background:#ffe14a;clip-path:polygon(50% 86%,16% 42%,36% 42%,36% 8%,64% 8%,64% 42%,84% 42%)}
+@keyframes wayb{from{margin-top:-3px}to{margin-top:5px}}
+.way b{position:absolute;left:-24px;top:6px;width:48px;text-align:center;font-weight:400;font-size:13px;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000}
+.way.aim i{left:-26px;top:-26px;width:52px;height:52px;border:4px solid #ff3a28;border-radius:50%;box-shadow:0 0 0 2.5px #000,inset 0 0 0 2.5px #000;animation:pulse .45s infinite alternate}.way.aim i:before,.way.aim i:after{display:none}
+.btn.tut{animation:btut .5s infinite alternate;z-index:4}@keyframes btut{from{box-shadow:0 0 0 3px #000,0 0 0 7px #ffe14a}to{box-shadow:0 0 0 3px #000,0 0 0 13px #ffe14a;transform:scale(1.07)}}
+#hud.tut .btn:not(.know){visibility:hidden}#hud.tut #gems,#hud.tut #light{display:none!important}
+#bSkip{display:none;left:calc(12px + env(safe-area-inset-left));top:74px;height:30px;border-radius:15px;padding:2px 12px 0;font-size:13px}#hud.tut #bSkip{display:flex}
+#miniwrap.tutmap{animation:btut .5s infinite alternate}
+#app.mouse .btn[data-key]:after{content:attr(data-key);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 5px 0;font-size:10.5px;line-height:1.2;color:#111;background:#fff;border:2px solid #000;border-radius:4px;text-shadow:none;white-space:nowrap}
+.go.alt{margin-left:12px;font-size:16px;padding:6px 16px 4px;background:#fff;color:#111}
+/* 던진 단검·쏜 볼트가 있는 자리 */
+.find{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform,opacity}
+.find span{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:rgba(16,18,34,.78);border:2.5px solid #fff;box-shadow:0 0 0 2px #000}.find span svg{position:absolute;left:1.5px;top:1.5px;width:22px;height:22px}
+.find.knife span{border-color:#7fe9ff}.find.near span{background:#ffe14a;border-color:#fff;animation:pulse .4s infinite alternate}
+.find b{position:absolute;left:-30px;top:16px;width:60px;text-align:center;font-weight:400;font-size:12.5px;line-height:1;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000}
+.find u{display:none;position:absolute;left:0;top:0;width:0;height:0}.find.edge u{display:block}.find.edge u:before{content:"";position:absolute;left:-9px;top:-47px;border:9px solid transparent;border-top:0;border-bottom:14px solid #fff;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1px #000)}
+/* 남은 볼트: 조준점 아래 */
+#ammo{position:absolute;left:50%;top:50%;margin-top:27px;transform:translateX(-50%);display:flex;gap:5px;opacity:0;pointer-events:none}#ammo.on{opacity:.95}
+#ammo i{width:9px;height:19px;background:#ffe14a;clip-path:polygon(50% 0,100% 32%,66% 32%,66% 74%,100% 100%,0 100%,34% 74%,34% 32%,0 32%);filter:drop-shadow(0 0 0 #000)}#ammo i.off{background:rgba(255,255,255,.28)}#ammo i.pop{animation:apop .3s ease-out}
+@keyframes apop{from{background:#fff;transform:translateY(-14px) scale(1.5)}to{transform:none}}
+#ammo{filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
+/* 명중 컷: 화면을 비스듬히 가르는 먹칠 한 장 */
+.panels{z-index:3;pointer-events:none;position:absolute;right:0;top:0;width:52%;height:62%;transition:opacity .28s,transform .28s;filter:drop-shadow(-5px 7px 0 rgba(0,0,0,.4))}
+.panels.out{opacity:0;transform:translate(26px,-12px)}
+.panels>div{position:absolute;inset:0}
+.cutr{background:#b8101a;clip-path:polygon(9% 0,40% 0,100% 0,100% 78%,82% 84%,63% 85%,45% 93%,27% 94%,12% 100%,0 96%,5% 70%,1% 48%,8% 25%);animation:cutin .16s .03s cubic-bezier(.2,.9,.3,1) both}
+.cutk{background:#000;clip-path:polygon(13% 0,100% 0,100% 72%,84% 78%,70% 78%,52% 86%,35% 87%,19% 94%,5% 92%,10% 68%,6% 47%,13% 24%);animation:cutin .14s cubic-bezier(.2,.9,.3,1) both}
+.cut{clip-path:polygon(16% 0,100% 0,100% 67%,9% 88%);animation:cutin .14s cubic-bezier(.2,.9,.3,1) both;background:#fff;overflow:hidden}
+.cut canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;animation:cutzm 1.4s ease-out both}
+@keyframes cutin{from{transform:translateX(60%) skewX(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes cutzm{from{transform:scale(1.22)}to{transform:scale(1.02)}}
 @keyframes pin{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 .inset{z-index:3;pointer-events:none;position:absolute;left:calc(14px + env(safe-area-inset-left));top:74px;width:23%;max-width:210px;transition:opacity .35s,transform .35s;transform:rotate(-2deg)}
 .inset.out{opacity:0;transform:translateX(-24px) rotate(-2deg)}
 .inset canvas{display:block;width:100%;border:4px solid #000;background:#fff;box-shadow:5px 5px 0 rgba(0,0,0,.85);outline:3px solid #fff;animation:pin .16s cubic-bezier(.2,1.5,.4,1) both}
 .inset .icap{position:absolute;left:-4px;bottom:-12px;padding:2px 8px 0;font-size:13px;color:#111;background:#ffe14a;border:2.5px solid #000;box-shadow:2px 3px 0 #000;white-space:nowrap}
-.pword{position:absolute;left:4%;bottom:-2%;font-size:44px;transform:rotate(-8deg);text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,5px 6px 0 #000;animation:pin .2s .1s both}
+.panels>.pword{position:absolute;inset:auto auto 4% 6%;font-size:46px;white-space:nowrap;transform:rotate(-7deg);text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,5px 6px 0 #000;animation:pin .18s .12s both}
 /* 화면 카드 */
 #screen{display:flex;align-items:center;justify-content:center}
 #screen.on{pointer-events:auto;background:radial-gradient(ellipse at center,rgba(8,10,22,.55),rgba(4,5,12,.9))}
@@ -144,15 +191,16 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
     <div id="hideov"></div>
     <div class="tl"><div class="row"><div class="tag" id="day">1일차 밤</div><div class="tag dark" id="left">암살자 0</div><div class="tag dark" id="gems"></div></div><div class="row"><div id="hearts"></div><div class="tag lt" id="light" style="display:none"></div></div></div>
     <div id="eye"><svg viewBox="0 0 58 30"><g id="eyeG" style="transform-origin:29px 15px;transform:scaleY(.14)"><path d="M2 15 Q29 -8 56 15 Q29 38 2 15Z" fill="#fff" stroke="#000" stroke-width="3"/><circle id="eyeP" cx="29" cy="15" r="8.5" fill="#111"/></g></svg><span id="eyeTxt" class="ink"></span></div>
-    <div id="threats"></div><div id="cross"></div><div id="hidelbl" class="ink"></div>
-    <div id="toast"></div><div id="banner" class="banner"></div><div id="hurt"></div>
+    <div id="threats"></div><div id="cross"></div><div id="hidelbl" class="ink"></div><div id="prog"><i></i><span></span></div><div id="ammo"></div>
+    <div id="guide"><b></b><span></span><i></i></div><div id="toast"></div><div id="banner" class="banner"></div><div id="hurt"></div>
     <div id="stickHint"></div><div id="stick"><i></i></div>
-    <button class="btn" id="bUse"></button><button class="btn" id="bCrouch">웅크림</button><button class="btn" id="bSwap">석궁</button><button class="btn" id="bAtk">찌르기</button>
-    <button class="btn" id="bWh">휘파람</button><button class="btn" id="bItem"></button><button class="btn" id="bItemN">바꿈</button><button class="btn" id="bAim">조준</button>
-    <button class="btn" id="bMute">소리</button><div id="miniwrap"><canvas id="mini"></canvas><span id="minilbl" class="ink">1층</span></div>
+    <button class="btn" id="bUse" data-key="E"></button><button class="btn" id="bCrouch" data-key="C">웅크림</button><button class="btn" id="bSwap" data-key="Q">석궁</button><button class="btn" id="bAtk" data-key="클릭">찌르기</button>
+    <button class="btn" id="bWh" data-key="R">휘파람</button><button class="btn" id="bItem" data-key="G"></button><button class="btn" id="bItemN" data-key="T">바꿈</button><button class="btn" id="bAim" data-key="우클릭">조준</button>
+    <button class="btn" id="bSkip">건너뛰기</button><button class="btn" id="bMute">소리</button><div id="miniwrap"><canvas id="mini"></canvas><span id="minilbl" class="ink">1층</span></div>
   </div>
+  <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
 </div>
-<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=4047a309"></script>
+<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=db8a0c33"></script>
 </body>
 </html>
