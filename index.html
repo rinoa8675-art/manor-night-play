@@ -9,6 +9,7 @@
 <style>
 @font-face{font-family:BHS;src:url(a/font/bhs-ko.woff2) format('woff2');font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
 @font-face{font-family:BHS;src:url(a/font/bhs-la.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:HY;src:url(a/font/zh.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 html,body{margin:0;height:100%;background:#05060a;overflow:hidden;overscroll-behavior:none}
 body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#fff}
@@ -183,7 +184,16 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 .card .tip1{display:inline-block;margin-top:8px;padding:5px 12px 3px;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:14px}
 .tips{display:flex;gap:10px;justify-content:center;margin-top:8px}.tips div{flex:1;border:3px solid #000;background:#fff;padding:5px 6px;font-size:13px;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:700;line-height:1.3}
 .tips div b{display:block;font-family:BHS,sans-serif;font-weight:400;font-size:16px;color:#b3261e}
+/* 말 고르기와 말마다 다른 글꼴 */
+.langs{position:absolute;right:calc(14px + env(safe-area-inset-right));top:12px;display:flex;gap:6px;pointer-events:auto}
+.langs button{min-width:64px;height:34px;padding:2px 10px 0;font:inherit;font-size:14px;color:#fff;background:rgba(16,18,34,.7);border:2.5px solid #000;outline:2px solid rgba(255,255,255,.55);cursor:pointer}.langs button[aria-pressed=true]{background:#ffe14a;color:#111;outline-color:#fff}
+html[data-lang=en] #bMute{font-size:10px}html[data-lang=en] #bWh{font-size:11.5px}html[data-lang=en] .talk{max-width:none}html[data-lang=en] .titlebox h1{font-size:clamp(40px,10vh,72px)}
+html[data-lang=en] :is(.card p,.titlebox .sub,.perk span,.tips div){font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* 중국어: 작은 글자는 기기 글꼴을 굵게, 큰 글자만 포스터 글꼴 */
+html[data-lang=zh] :is(body,.card p,.titlebox .sub,.perk span,.tips div,.btn){font-family:BHS,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-weight:700}
+html[data-lang=zh] :is(h1,h3,.card h2,.go,.banner b,#cineName,.word,.pword,.hd,.grade,.perk b,.tips div b){font-family:BHS,HY,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
 </style>
+<style>html[data-lang=zh] *{word-break:normal!important}</style>
 </head>
 <body>
 <div id="app">
@@ -204,6 +214,12 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
   <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
 </div>
-<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=7cd2a6ba"></script>
+<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=c51750cc"></script>
+<script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
+window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
+window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
+const D={"저택의 밤":["Night at the Manor","庄园之夜"],"1일차 밤":["Night 1","第 1 夜"],"암살자 0":["Assassins 0","刺客 0"],"웅크림":["Crouch","蹲下"],"석궁":["Crossbow","弩"],"찌르기":["Stab","刺击"],"휘파람":["Whistle","口哨"],"바꿈":["Swap","切换"],"조준":["Aim","瞄准"],"건너뛰기":["Skip","跳过"],"소리":["Sound","声音"],"1층":["1F","1楼"],"저택의":["Night at","庄园"],"밤":["the Manor","之夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……"],"클릭":["Click","左键"],"우클릭":["R-click","右键"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim(),v=D[k];return v?s.replace(k,()=>v[i]):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
+for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
 </body>
 </html>
