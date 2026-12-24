@@ -201,6 +201,7 @@ html[data-lang=zh] :is(h1,h3,.card h2,.go,.banner b,#cineName,.word,.pword,.hd,.
 .lobby .lmsg{color:#b3261e;font-size:14px;min-height:16px;margin-top:4px;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700}
 .lobby .go{font-size:19px;margin-top:6px}.lobby .go[disabled]{opacity:.4}
 .go.multi{margin-left:0;margin-top:10px}
+.lobby .opt .go{font-size:15px;margin:0;padding:4px 12px 2px;opacity:.55}.lobby .opt .go.sel{opacity:1;background:#ffe14a}.lobby .opt span{font-size:15px}
 #score{position:absolute;left:50%;top:calc(5px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:6px;font-size:12px;color:#fff;white-space:nowrap;pointer-events:none;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-weight:700}
 #score:empty{display:none}
 #score span{background:rgba(8,10,22,.6);padding:2px 7px 1px;border:1.5px solid #000}#score span.me{border-color:#ffe14a}#score span.tm{background:#ffe14a;color:#111}
@@ -234,6 +235,6 @@ window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=n
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"저택의 밤":["Night at the Manor","庄园之夜"],"1일차 밤":["Night 1","第 1 夜"],"암살자 0":["Assassins 0","刺客 0"],"웅크림":["Crouch","蹲下"],"석궁":["Crossbow","弩"],"찌르기":["Stab","刺击"],"휘파람":["Whistle","口哨"],"바꿈":["Swap","切换"],"단검\n던지기":["Throw\ndagger","投掷\n短剑"],"건너뛰기":["Skip","跳过"],"소리":["Sound","声音"],"저택의":["Night at","庄园"],"밤":["the Manor","之夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……"],"클릭":["Click","左键"],"우클릭":["R-click","右键"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=fe05852e"></script>
+<script type="module" src="game.bundle.js?v=777289a3"></script>
 </body>
 </html>
