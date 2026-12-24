@@ -29,7 +29,6 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 .tl{position:absolute;left:calc(12px + env(safe-area-inset-left));top:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
 .tag{background:#ffe14a;color:#111;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:1px 10px 0;font-size:17px;transform:skew(-6deg)}
 .tag.dark{background:#16182a;color:#fff}
-.tag.safe{background:#1f6a3a}.tag.warn{background:#c0281c}
 .tag.lt{font-size:13px;padding:1px 8px 0;margin-left:8px;align-self:center;box-shadow:2px 2px 0 #000;border-width:2px}.tag.lt.dark{background:#16182a;color:#9fb6ff}.tag.lt.dim{background:#2b3358;color:#dfe6ff}.tag.lt.lit{background:#ffe14a;color:#111}.tag.lt.beam{background:#c0281c;color:#fff}
 .row{display:flex;gap:6px}
 #hearts{display:flex;gap:4px;margin-top:1px}
@@ -107,8 +106,6 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 #bItemN.show{display:flex}
 #bAim{right:calc(108px + env(safe-area-inset-right));bottom:146px;width:56px;height:56px;font-size:14px;display:none}
 #bAim.show{display:flex}
-#miniwrap{transition:opacity .25s;position:absolute;right:calc(12px + env(safe-area-inset-right));top:52px;border:3px solid #000;box-shadow:3px 3px 0 #000;background:rgba(8,10,20,.45);line-height:0;pointer-events:none;opacity:.9}
-#minilbl{position:absolute;left:4px;bottom:2px;font-size:11px;line-height:1}
 #bMute{left:auto;right:calc(12px + env(safe-area-inset-right));top:10px;width:36px;height:36px;font-size:12px;opacity:.8}#bMute.sm{font-size:10px;letter-spacing:-.5px}
 /* 1일차 밤 연습과 처음 만난 기믹 설명 */
 #guide{position:absolute;left:50%;top:48px;transform:translateX(-50%);max-width:min(400px,50%);padding:4px 16px 4px;background:#fff;color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;text-align:center;opacity:0;transition:opacity .18s;pointer-events:none}
@@ -123,9 +120,8 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 .way b{position:absolute;left:-24px;top:6px;width:48px;text-align:center;font-weight:400;font-size:13px;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000}
 .way.aim i{left:-26px;top:-26px;width:52px;height:52px;border:4px solid #ff3a28;border-radius:50%;box-shadow:0 0 0 2.5px #000,inset 0 0 0 2.5px #000;animation:pulse .45s infinite alternate}.way.aim i:before,.way.aim i:after{display:none}
 .btn.tut{animation:btut .5s infinite alternate;z-index:4}@keyframes btut{from{box-shadow:0 0 0 3px #000,0 0 0 7px #ffe14a}to{box-shadow:0 0 0 3px #000,0 0 0 13px #ffe14a;transform:scale(1.07)}}
-#hud.tut .btn:not(.know){visibility:hidden}#hud.tut #gems,#hud.tut #light{display:none!important}
+#hud.tut .btn:not(.know){visibility:hidden}#hud.tut #light{display:none!important}
 #bSkip{display:none;left:calc(12px + env(safe-area-inset-left));top:74px;height:30px;border-radius:15px;padding:2px 12px 0;font-size:13px}#hud.tut #bSkip{display:flex}
-#miniwrap.tutmap{animation:btut .5s infinite alternate}
 #app.mouse .btn[data-key]:after{content:attr(data-key);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 5px 0;font-size:10.5px;line-height:1.2;color:#111;background:#fff;border:2px solid #000;border-radius:4px;text-shadow:none;white-space:nowrap}
 #app.mouse #bItemN[data-key]:after{left:-3px;bottom:auto;top:50%;transform:translate(-50%,-50%)}
 .go.alt{margin-left:12px;font-size:16px;padding:6px 16px 4px;background:#fff;color:#111}
@@ -202,14 +198,14 @@ html[data-lang=zh] :is(h1,h3,.card h2,.go,.banner b,#cineName,.word,.pword,.hd,.
   <div id="fade"></div>
   <div id="hud" style="display:none">
     <div id="hideov"></div>
-    <div class="tl"><div class="row"><div class="tag" id="day">1일차 밤</div><div class="tag dark" id="left">암살자 0</div><div class="tag dark" id="gems"></div></div><div class="row"><div id="hearts"></div><div class="tag lt" id="light" style="display:none"></div></div></div>
+    <div class="tl"><div class="row"><div class="tag" id="day">1일차 밤</div><div class="tag dark" id="left">암살자 0</div></div><div class="row"><div id="hearts"></div><div class="tag lt" id="light" style="display:none"></div></div></div>
     <div id="eye"><svg viewBox="0 0 58 30"><g id="eyeG" style="transform-origin:29px 15px;transform:scaleY(.14)"><path d="M2 15 Q29 -8 56 15 Q29 38 2 15Z" fill="#fff" stroke="#000" stroke-width="3"/><circle id="eyeP" cx="29" cy="15" r="8.5" fill="#111"/></g></svg><span id="eyeTxt" class="ink"></span></div>
     <div id="threats"></div><div id="cross"></div><div id="hidelbl" class="ink"></div><div id="prog"><i></i><span></span></div><div id="ammo"></div>
     <div id="guide"><b></b><span></span><i></i></div><div id="toast"></div><div id="banner" class="banner"></div><div id="hurt"></div>
     <div id="stickHint"></div><div id="stick"><i></i></div>
     <button class="btn" id="bUse" data-key="E"></button><button class="btn" id="bCrouch" data-key="C">웅크림</button><button class="btn" id="bSwap" data-key="Q">석궁</button><button class="btn" id="bAtk" data-key="클릭">찌르기</button>
     <button class="btn" id="bWh" data-key="R">휘파람</button><button class="btn" id="bItem" data-key="G"></button><button class="btn" id="bItemN" data-key="T">바꿈</button><button class="btn" id="bAim" data-key="우클릭">조준</button>
-    <button class="btn" id="bSkip">건너뛰기</button><button class="btn" id="bMute">소리</button><div id="miniwrap"><canvas id="mini"></canvas><span id="minilbl" class="ink">1층</span></div>
+    <button class="btn" id="bSkip">건너뛰기</button><button class="btn" id="bMute">소리</button>
   </div>
   <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
@@ -218,8 +214,8 @@ html[data-lang=zh] :is(h1,h3,.card h2,.go,.banner b,#cineName,.word,.pword,.hd,.
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
-const D={"저택의 밤":["Night at the Manor","庄园之夜"],"1일차 밤":["Night 1","第 1 夜"],"암살자 0":["Assassins 0","刺客 0"],"웅크림":["Crouch","蹲下"],"석궁":["Crossbow","弩"],"찌르기":["Stab","刺击"],"휘파람":["Whistle","口哨"],"바꿈":["Swap","切换"],"조준":["Aim","瞄准"],"건너뛰기":["Skip","跳过"],"소리":["Sound","声音"],"1층":["1F","1楼"],"저택의":["Night at","庄园"],"밤":["the Manor","之夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……"],"클릭":["Click","左键"],"우클릭":["R-click","右键"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
+const D={"저택의 밤":["Night at the Manor","庄园之夜"],"1일차 밤":["Night 1","第 1 夜"],"암살자 0":["Assassins 0","刺客 0"],"웅크림":["Crouch","蹲下"],"석궁":["Crossbow","弩"],"찌르기":["Stab","刺击"],"휘파람":["Whistle","口哨"],"바꿈":["Swap","切换"],"조준":["Aim","瞄准"],"건너뛰기":["Skip","跳过"],"소리":["Sound","声音"],"저택의":["Night at","庄园"],"밤":["the Manor","之夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……"],"클릭":["Click","左键"],"우클릭":["R-click","右键"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=e24e7a0a"></script>
+<script type="module" src="game.bundle.js?v=a3f0aa4b"></script>
 </body>
 </html>
