@@ -142,6 +142,7 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 /* 명중 컷: 화면을 비스듬히 가르는 먹칠 한 장 */
 .panels{z-index:3;pointer-events:none;position:absolute;right:0;top:0;width:52%;height:62%;transition:opacity .28s,transform .28s;filter:drop-shadow(-5px 7px 0 rgba(0,0,0,.4))}
 .panels.out{opacity:0;transform:translate(26px,-12px)}
+.panels.wait,.inset.wait{visibility:hidden}.panels.wait *,.inset.wait *{animation:none!important}
 .panels>div{position:absolute;inset:0}
 .cutr{background:#b8101a;clip-path:polygon(9% 0,40% 0,100% 0,100% 78%,82% 84%,63% 85%,45% 93%,27% 94%,12% 100%,0 96%,5% 70%,1% 48%,8% 25%);animation:cutin .16s .03s cubic-bezier(.2,.9,.3,1) both}
 .cutk{background:#000;clip-path:polygon(13% 0,100% 0,100% 72%,84% 78%,70% 78%,52% 86%,35% 87%,19% 94%,5% 92%,10% 68%,6% 47%,13% 24%);animation:cutin .14s cubic-bezier(.2,.9,.3,1) both}
@@ -202,6 +203,6 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
   <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
 </div>
-<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=e1c491f5"></script>
+<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=215f6a72"></script>
 </body>
 </html>
