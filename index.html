@@ -109,7 +109,7 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 #bAim.show{display:flex}
 #miniwrap{transition:opacity .25s;position:absolute;right:calc(12px + env(safe-area-inset-right));top:52px;border:3px solid #000;box-shadow:3px 3px 0 #000;background:rgba(8,10,20,.45);line-height:0;pointer-events:none;opacity:.9}
 #minilbl{position:absolute;left:4px;bottom:2px;font-size:11px;line-height:1}
-#bMute{left:auto;right:calc(12px + env(safe-area-inset-right));top:10px;width:36px;height:36px;font-size:12px;opacity:.8}
+#bMute{left:auto;right:calc(12px + env(safe-area-inset-right));top:10px;width:36px;height:36px;font-size:12px;opacity:.8}#bMute.sm{font-size:10px;letter-spacing:-.5px}
 /* 1일차 밤 연습과 처음 만난 기믹 설명 */
 #guide{position:absolute;left:50%;top:48px;transform:translateX(-50%);max-width:min(400px,50%);padding:4px 16px 4px;background:#fff;color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;text-align:center;opacity:0;transition:opacity .18s;pointer-events:none}
 #guide.on{opacity:1}#guide b{position:absolute;left:-26px;top:-15px;padding:1px 8px 0;font-weight:400;font-size:13px;background:#b8101a;color:#fff;border:2.5px solid #000;transform:rotate(-5deg)}#guide b:empty{display:none}
@@ -214,7 +214,7 @@ html[data-lang=zh] :is(h1,h3,.card h2,.go,.banner b,#cineName,.word,.pword,.hd,.
   <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
 </div>
-<script>window.PACKV='5ea50657'</script><script type="module" src="game.bundle.js?v=c51750cc"></script>
+<script>window.PACKV='5ea50657';window.SNDV='b3ede310'</script><script type="module" src="game.bundle.js?v=f07d371b"></script>
 <script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
