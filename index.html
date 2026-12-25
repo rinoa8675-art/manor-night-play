@@ -120,7 +120,7 @@ body{font-family:BHS,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-s
 .way.aim i{left:-26px;top:-26px;width:52px;height:52px;border:4px solid #ff3a28;border-radius:50%;box-shadow:0 0 0 2.5px #000,inset 0 0 0 2.5px #000;animation:pulse .45s infinite alternate}.way.aim i:before,.way.aim i:after{display:none}
 .btn.tut{animation:btut .5s infinite alternate;z-index:4}@keyframes btut{from{box-shadow:0 0 0 3px #000,0 0 0 7px #ffe14a}to{box-shadow:0 0 0 3px #000,0 0 0 13px #ffe14a;transform:scale(1.07)}}
 #hud.tut .btn:not(.know){visibility:hidden}#hud.tut #light{display:none!important}
-#bSkip{display:none;left:calc(12px + env(safe-area-inset-left));top:74px;height:30px;border-radius:15px;padding:2px 12px 0;font-size:13px}#hud.tut #bSkip{display:flex}
+#bSkip{display:none;left:calc(12px + env(safe-area-inset-left));top:74px;height:30px;border-radius:15px;padding:2px 12px 0;font-size:13px}#hud.tut #bSkip{display:flex}#hud.tut #stick,#hud.tut #stickHint{display:none}
 #app.mouse .btn[data-key]:after{content:attr(data-key);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 5px 0;font-size:10.5px;line-height:1.2;color:#111;background:#fff;border:2px solid #000;border-radius:4px;text-shadow:none;white-space:nowrap}
 #app.mouse #bItemN[data-key]:after{left:-3px;bottom:auto;top:50%;transform:translate(-50%,-50%)}
 .go.alt{margin-left:12px;font-size:16px;padding:6px 16px 4px;background:#fff;color:#111}
@@ -246,6 +246,6 @@ window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=n
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"저택의 밤":["Night at the Manor","庄园之夜"],"1일차 밤":["Night 1","第 1 夜"],"암살자 0":["Assassins 0","刺客 0"],"웅크림":["Crouch","蹲下"],"석궁":["Crossbow","弩"],"찌르기":["Stab","刺击"],"휘파람":["Whistle","口哨"],"바꿈":["Swap","切换"],"단검\n던지기":["Throw\ndagger","投掷\n短剑"],"건너뛰기":["Skip","跳过"],"소리":["Sound","声音"],"저택의":["Night at","庄园"],"밤":["the Manor","之夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……"],"클릭":["Click","左键"],"우클릭":["R-click","右键"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=f9be79d0"></script>
+<script type="module" src="game.bundle.js?v=e0e3393c"></script>
 </body>
 </html>
