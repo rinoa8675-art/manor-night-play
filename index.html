@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -220,6 +220,18 @@ body.mp #eye{top:calc(27px + env(safe-area-inset-top))}
 #score i{display:inline-block;width:8px;height:8px;margin-right:4px;border:1px solid #000}
 </style>
 <style>html[data-lang=zh] *{word-break:normal!important}</style>
+<style>.locale-control{display:flex;align-items:center;gap:8px;pointer-events:auto;color:#fff;background:rgba(17,24,39,.93);border:1px solid rgba(225,238,255,.72);border-radius:9px;padding:3px 8px;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap}
+.locale-control select{min-height:44px;max-width:180px;padding:4px 8px;color:white;background:#273449;border:1px solid #94a3b8;border-radius:6px;font:600 14px/1.2 system-ui,'Microsoft YaHei','Yu Gothic',sans-serif}
+.locale-control:focus-within{outline:3px solid #fbbf24;outline-offset:2px}
+.locale-control[data-title]{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:40}
+.locale-control[data-hub]{margin:6px 0;justify-content:space-between;position:relative}
+@media(max-height:450px) and (orientation:landscape){.locale-control[data-title]{top:2px;right:2px}.locale-control{padding:1px 5px}}
+html[data-lang=zh-hant] *,html[data-lang=ja] *{word-break:normal!important}
+html[data-lang=zh-hant] body,html[data-lang=ja] body{font-family:system-ui,'Noto Sans CJK TC','Noto Sans CJK JP','Microsoft JhengHei','Yu Gothic',sans-serif}
+@font-face{font-family:'Manor Japanese';src:url(a/font/manor-ja.ttf) format('truetype')}@font-face{font-family:'Manor Traditional';src:url(a/font/manor-tw.ttf) format('truetype')}
+html[data-lang=ja] :is(body,h1,h2,h3,.card p,.titlebox .sub,.btn){font-family:'Manor Japanese','Yu Gothic',system-ui,sans-serif}
+html[data-lang=zh-hant] :is(body,h1,h2,h3,.card p,.titlebox .sub,.btn){font-family:'Manor Traditional','Microsoft JhengHei',system-ui,sans-serif}
+.locale-control select{font-family:'Manor Japanese','Manor Traditional',system-ui,sans-serif}</style>
 </head>
 <body>
 <div id="app">
@@ -242,12 +254,44 @@ body.mp #eye{top:calc(27px + env(safe-area-inset-top))}
   <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
 </div>
-<script>window.PACKV='5ea50657';window.SNDV='0d48281d'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
-if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
-window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
-window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
-const D={"저택의 밤":["Night at the Manor","庄园之夜"],"1일차 밤":["Night 1","第 1 夜"],"암살자 0":["Assassins 0","刺客 0"],"웅크림":["Crouch","蹲下"],"석궁":["Crossbow","弩"],"찌르기":["Stab","刺击"],"휘파람":["Whistle","口哨"],"바꿈":["Swap","切换"],"단검\n던지기":["Throw\ndagger","投掷\n短剑"],"건너뛰기":["Skip","跳过"],"소리":["Sound","声音"],"저택의":["Night at","庄园"],"밤":["the Manor","之夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……"],"클릭":["Click","左键"],"우클릭":["R-click","右键"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
+<script>window.PACKV='5ea50657';window.SNDV='0d48281d'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],canonical=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=canonical(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||canonical(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}L=L||'en';window.__LANG=L;const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
+window.__setLang=v=>{v=canonical(v);if(!v||!S.includes(v)||v===L)return;const u=new URL(location.href);try{localStorage.setItem('play.lang',v);u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',v)}if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
+const D={"저택의 밤":["Manor Night","庄园之夜","莊園之夜","屋敷の夜"],"1일차 밤":["Night 1","第 1 夜","第 1 夜","第1夜"],"암살자 0":["Assassins 0","刺客 0","刺客 0","暗殺者0人"],"웅크림":["Crouch","蹲下","蹲下","しゃがむ"],"석궁":["Crossbow","弩","弩","クロスボウ"],"찌르기":["Stab","刺击","刺擊","刺突"],"휘파람":["Whistle","口哨","口哨","口笛"],"바꿈":["Swap","切换","切換","切替"],"단검\n던지기":["Throw\ndagger","投掷\n短剑","投擲\n短劍","短剣\n投げ"],"건너뛰기":["Skip","跳过","跳過","スキップ"],"소리":["Sound","声音","聲音","音声"],"저택의":["Manor","庄园","莊園","屋敷の"],"밤":["Night","之夜","之夜","夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。","躲起來。然後，一個一個來。","隠れろ。そして一人ずつ。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……","正在載入莊園……","屋敷を読み込み中…"],"클릭":["Click","左键","左鍵","クリック"],"우클릭":["R-click","右键","右鍵","右クリック"]};if(L!=='ko'){const i=({'en':0,'zh-Hans':1,'zh-Hant':2,'ja':3})[L],T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
+const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']];
+  const langNames={en:'Language',ko:'언어','zh-Hans':'语言','zh-Hant':'語言',ja:'言語'};
+  function control(kind){
+    const wrap=document.createElement('label');wrap.className='locale-control';wrap.dataset[kind]='';
+    const text=document.createElement('span');text.textContent=langNames[canonical(L)]||'Language';
+    const select=document.createElement('select');select.setAttribute('aria-label',langNames[canonical(L)]||'Language');
+    for(const [v,t] of labels){const o=document.createElement('option');o.value=v;o.lang=v;o.textContent=t;o.selected=canonical(L)===v;select.append(o)}
+    wrap.addEventListener('pointerdown',e=>e.stopPropagation());wrap.addEventListener('click',e=>e.stopPropagation());
+    select.addEventListener('change',()=>{window.__setLang(select.value)});
+    wrap.append(text,select);return wrap;
+  }
+  
+    window.__langs=el=>{el.classList.remove('langs');el.replaceChildren(control('title'))};
+    
+
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=e8c06023"></script>
+<script type="module" src="game.bundle.js?v=20261229-locale5-theme"></script>
+<style id="manor-theme-style">
+#manorThemeControl{position:absolute;right:calc(14px + env(safe-area-inset-right));top:55px;z-index:30;display:none;align-items:center;gap:6px;padding:4px 6px;background:rgba(12,16,24,.92);border:1px solid #8993a4;border-radius:6px;color:#fff;font:700 12px/1.2 system-ui,sans-serif;pointer-events:auto}
+#app:has(#screen #goStart)>#manorThemeControl{display:flex}
+#manorThemeControl select{font:inherit;color:#121820;background:#e8e9ed;border:1px solid #d0d4dd;border-radius:4px;min-height:36px;padding:4px;max-width:148px}
+#manorThemeControl select:focus-visible{outline:2px solid #ffdf6c;outline-offset:2px}
+@media(max-height:320px){#manorThemeControl{top:42px;font-size:11px}#manorThemeControl select{min-height:30px}}
+</style>
+<label id="manorThemeControl"><span id="manorThemeLabel">Color theme</span><select id="manorTheme" aria-label="Color theme"><option value="pastel">Soft Pastel</option><option value="original">Original</option></select></label>
+<script id="manor-theme-script">
+(()=>{const root=document.documentElement,s=document.getElementById('manorTheme'),label=document.getElementById('manorThemeLabel'),key='manor.visualTheme.v1';
+const words={en:['Color theme','Soft Pastel','Original'],ko:['색상 테마','부드러운 파스텔','원본'],zh:['色彩主题','柔和色调','原版'],'zh-hans':['色彩主题','柔和色调','原版'],'zh-hant':['色彩主題','柔和色調','原版'],ja:['配色テーマ','ソフトパステル','オリジナル']};
+let choice='pastel';try{if(localStorage.getItem(key)==='original')choice='original'}catch{}
+function apply(v){choice=v==='original'?'original':'pastel';root.dataset.manorTheme=choice;s.value=choice;try{localStorage.setItem(key,choice)}catch{}}
+function locale(){const w=words[(root.dataset.lang||root.lang||'en').toLowerCase()]||words.en;label.textContent=w[0];s.setAttribute('aria-label',w[0]);s.options[0].textContent=w[1];s.options[1].textContent=w[2]}
+document.getElementById('app').appendChild(document.getElementById('manorThemeControl'));apply(choice);locale();s.addEventListener('change',()=>apply(s.value));new MutationObserver(locale).observe(root,{attributes:true,attributeFilter:['lang','data-lang']});
+})();
+</script>
+
+
 </body>
 </html>
