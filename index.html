@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -225,8 +225,28 @@ body.mp #eye{top:calc(27px + env(safe-area-inset-top))}
 #score span{background:rgba(8,10,22,.6);padding:2px 7px 1px;border:1.5px solid #000}#score span.me{border-color:#ffe14a}#score span.tm{background:#ffe14a;color:#111}
 #score i{display:inline-block;width:8px;height:8px;margin-right:4px;border:1px solid #000}
 </style>
-<style>html[data-lang=zh] *{word-break:normal!important}</style>
-<style>.locale-control{display:flex;align-items:center;gap:8px;pointer-events:auto;color:#fff;background:rgba(17,24,39,.93);border:1px solid rgba(225,238,255,.72);border-radius:9px;padding:3px 8px;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap}
+<style>
+/* 메뉴 양식(회색의 신호와 같은 것): 검은 테두리 기운 단추, 노랑 = 고른 것·앞으로, 남색 = 뒤로. --q 는 짧은 변의 1%(폰을 세워도 같은 크기) */
+.gs{--q:min(1vh,1vw);width:min(760px,94%);max-height:98%;overflow:auto;box-sizing:border-box;padding:4px 14px 8px;text-align:center;color:#fff;pointer-events:auto;scrollbar-width:none}
+.gs h1,.gs h2{margin:0 0 2px;font-weight:400;font-size:clamp(24px,calc(var(--q)*8.6),50px);line-height:1.12;color:#fff;transform:skew(-6deg);text-shadow:-2.5px -2.5px 0 #000,2.5px -2.5px 0 #000,-2.5px 2.5px 0 #000,2.5px 2.5px 0 #000,5px 5px 0 #e8392a}.gs h2{font-size:clamp(19px,calc(var(--q)*6),32px);margin-bottom:12px}
+.gbtn{pointer-events:auto;display:inline-block;font:inherit;font-size:clamp(15px,calc(var(--q)*4.5),20px);line-height:1.3;color:#111;background:#ffe14a;border:3.5px solid #000;border-radius:0;box-shadow:4px 4px 0 #000;padding:5px 18px 3px;transform:skew(-6deg);cursor:pointer;white-space:nowrap}
+.gbtn.dark{background:#16182a;color:#fff}.gbtn:active{transform:skew(-6deg) translate(2px,2px);box-shadow:2px 2px 0 #000}.gbtn[disabled]{opacity:.45}
+.grow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
+.gcols{display:flex;gap:14px;justify-content:center;margin:2px 0}.gl{flex:1;min-width:0;display:flex;flex-direction:column}.gr{display:flex;flex-direction:column;gap:6px;width:32%;min-width:178px}.gr .gbtn{padding:4px 8px 2px}
+.gcap,.gsub,.gopt span{color:#ffe14a;text-shadow:0 2px 0 #000;font-size:clamp(12px,calc(var(--q)*3.5),15px)}.gcap{text-align:left;margin:1px 0}.gsub{margin:3px 0 6px;min-height:1.2em}.gsub b{color:#fff;font-weight:400}
+.gin{pointer-events:auto;font:inherit;font-size:clamp(16px,calc(var(--q)*4.2),19px);box-sizing:border-box;border:3.5px solid #000;border-radius:0;background:#fff;color:#111;padding:4px 8px 2px;transform:skew(-6deg);min-width:0;user-select:text;-webkit-user-select:text;touch-action:auto}.gin.nm{width:7em}.gin.cd{width:9em;text-align:center;text-transform:uppercase}.gin::placeholder{color:#8a8a94}
+.grooms{flex:1;min-height:calc(var(--q)*42);max-height:calc(var(--q)*48);height:0;overflow-y:auto;touch-action:pan-y;background:rgba(8,9,18,.6);border:2.5px solid #000;padding:5px;display:flex;flex-direction:column;gap:5px}.grooms .none{color:#cfd6ee;padding:14px 4px;font-size:clamp(14px,calc(var(--q)*4),17px)}
+.rrow{flex:none;pointer-events:auto;font:inherit;display:flex;align-items:center;gap:8px;width:100%;background:rgba(16,18,34,.9);color:#fff;border:2.5px solid #000;padding:4px 9px 4px 12px;font-size:clamp(14px,calc(var(--q)*4.1),18px);text-align:left;cursor:pointer}.rrow b{font-weight:400;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rrow i{font-style:normal;color:#cfd6ee;font-size:.78em;white-space:nowrap}.rrow em{font-style:normal;color:#ffe14a}.rrow .gbtn{font-size:.85em;padding:2px 10px 0;box-shadow:2px 2px 0 #000;border-width:2.5px}.rrow[disabled]{opacity:.45}
+.gmsg{color:#ff9a8a;font-size:clamp(12px,calc(var(--q)*3.6),15px);min-height:1.25em;margin-top:3px;text-shadow:0 2px 0 #000}
+.gbox{display:flex;flex-direction:column;gap:8px;align-items:center;margin:8px 0 2px}.gopts{display:flex;gap:5px 18px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}.gopt{display:flex;align-items:center;gap:5px}.gopt span{margin-right:3px}
+.gseg{pointer-events:auto;font:inherit;font-weight:400;font-size:clamp(13px,calc(var(--q)*3.8),17px);color:#cfd6ee;background:#16182a;border:2.5px solid #000;border-radius:0;padding:5px 13px 3px;transform:skew(-6deg);cursor:pointer}.gseg.on{background:#ffe14a;color:#111}
+.gcode{display:inline-block;font-size:clamp(30px,calc(var(--q)*10.5),60px);line-height:1.18;letter-spacing:8px;background:#fff;color:#111;border:4px solid #000;box-shadow:5px 5px 0 #000;padding:0 14px 0 22px;transform:skew(-6deg);user-select:text;-webkit-user-select:text}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:11px 0 4px}.chip{border:3px solid #000;box-shadow:3px 3px 0 #000;padding:2px 12px 0;font-size:clamp(14px,calc(var(--q)*4),18px);color:#111;transform:skew(-6deg);min-width:78px;max-width:150px;white-space:nowrap}.chip small{display:block;font-size:11px;margin-top:-3px}.chip.empty{background:#2a2d44;color:#8088a8}
+.gtip{margin-top:6px;font:600 clamp(11px,calc(var(--q)*3),13.5px)/1.45 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#dfe5ff;text-shadow:0 1px 0 #000}.gtip b{color:#ffe14a;word-break:break-all;user-select:text;-webkit-user-select:text}
+.go.multi.near{margin-left:12px}#goBack{background:#16182a;color:#fff}
+</style>
+<style>html[data-lang=zh] *,html[data-lang=zh-hant] *,html[data-lang=ja] *{word-break:normal!important}.langs button{min-height:44px}
+.locale-control{display:flex;align-items:center;gap:8px;pointer-events:auto;color:#fff;background:rgba(17,24,39,.93);border:1px solid rgba(225,238,255,.72);border-radius:9px;padding:3px 8px;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap}
 .locale-control select{min-height:44px;max-width:180px;padding:4px 8px;color:white;background:#273449;border:1px solid #94a3b8;border-radius:6px;font:600 14px/1.2 system-ui,'Microsoft YaHei','Yu Gothic',sans-serif}
 .locale-control:focus-within{outline:3px solid #fbbf24;outline-offset:2px}
 .locale-control[data-title]{position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:40}
@@ -237,7 +257,8 @@ html[data-lang=zh-hant] body,html[data-lang=ja] body{font-family:system-ui,'Noto
 @font-face{font-family:'Manor Japanese';src:url(a/font/manor-ja.ttf) format('truetype')}@font-face{font-family:'Manor Traditional';src:url(a/font/manor-tw.ttf) format('truetype')}
 html[data-lang=ja] :is(body,h1,h2,h3,.card p,.titlebox .sub,.btn){font-family:'Manor Japanese','Yu Gothic',system-ui,sans-serif}
 html[data-lang=zh-hant] :is(body,h1,h2,h3,.card p,.titlebox .sub,.btn){font-family:'Manor Traditional','Microsoft JhengHei',system-ui,sans-serif}
-.locale-control select{font-family:'Manor Japanese','Manor Traditional',system-ui,sans-serif}</style>
+.locale-control select{font-family:'Manor Japanese','Manor Traditional',system-ui,sans-serif}
+.seg.langs{grid-template-columns:repeat(3,minmax(0,1fr))}.langs button{min-height:44px}</style>
 </head>
 <body>
 <div id="app">
@@ -260,26 +281,30 @@ html[data-lang=zh-hant] :is(body,h1,h2,h3,.card p,.titlebox .sub,.btn){font-fami
   <div id="cine"><i></i><i></i><div><b id="cineName"></b></div></div>
   <div id="screen" class="on title"><div class="titlebox"><h1>저택의<br>밤</h1><h3 class="ink">숨어라. 그리고 한 놈씩.</h3><div class="sub ink" id="loadTxt">저택을 불러오는 중…</div><div id="bar"><i></i></div></div></div>
 </div>
-<script>window.PACKV='5ea50657';window.SNDV='0d48281d'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],canonical=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=canonical(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||canonical(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}L=L||'en';window.__LANG=L;const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
-window.__setLang=v=>{v=canonical(v);if(!v||!S.includes(v)||v===L)return;const u=new URL(location.href);try{localStorage.setItem('play.lang',v);u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',v)}if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
-const D={"저택의 밤":["Manor Night","庄园之夜","莊園之夜","屋敷の夜"],"1일차 밤":["Night 1","第 1 夜","第 1 夜","第1夜"],"암살자 0":["Assassins 0","刺客 0","刺客 0","暗殺者0人"],"웅크림":["Crouch","蹲下","蹲下","しゃがむ"],"석궁":["Crossbow","弩","弩","クロスボウ"],"찌르기":["Stab","刺击","刺擊","刺突"],"휘파람":["Whistle","口哨","口哨","口笛"],"바꿈":["Swap","切换","切換","切替"],"단검\n던지기":["Throw\ndagger","投掷\n短剑","投擲\n短劍","短剣\n投げ"],"건너뛰기":["Skip","跳过","跳過","スキップ"],"소리":["Sound","声音","聲音","音声"],"저택의":["Manor","庄园","莊園","屋敷の"],"밤":["Night","之夜","之夜","夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。","躲起來。然後，一個一個來。","隠れろ。そして一人ずつ。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……","正在載入莊園……","屋敷を読み込み中…"],"클릭":["Click","左键","左鍵","クリック"],"우클릭":["R-click","右键","右鍵","右クリック"]};if(L!=='ko'){const i=({'en':0,'zh-Hans':1,'zh-Hant':2,'ja':3})[L],T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
+<script>window.PACKV='5ea50657';window.SNDV='0d48281d'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],pick=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=pick(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||pick(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}
+L=L||'en';window.__LANG=L;const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
+window.__setLang=v=>{v=pick(v);if(!v||!S.includes(v)||v===L)return;const u=new URL(location.href);try{localStorage.setItem('play.lang',v);u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',v)}if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
+window.__langs=el=>{el.replaceChildren();for(const[v,t]of[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
+const D={"1일차 밤":["Night 1","第 1 夜","第 1 夜","第1夜"],"암살자 0":["Assassins 0","刺客 0","刺客 0","暗殺者0人"],"웅크림":["Crouch","蹲下","蹲下","しゃがむ"],"석궁":["Crossbow","弩","弩","クロスボウ"],"찌르기":["Stab","刺击","刺擊","刺突"],"휘파람":["Whistle","口哨","口哨","口笛"],"바꿈":["Swap","切换","切換","切替"],"단검\n던지기":["Throw\ndagger","投掷\n短剑","投擲\n短劍","短剣\n投げ"],"건너뛰기":["Skip","跳过","跳過","スキップ"],"소리":["Sound","声音","聲音","音声"],"저택의":["Manor","庄园","莊園","屋敷の"],"밤":["Night","之夜","之夜","夜"],"숨어라. 그리고 한 놈씩.":["Hide. Then one at a time.","躲起来。然后，一个一个来。","躲起來。然後，一個一個來。","隠れろ。そして一人ずつ。"],"저택을 불러오는 중…":["Loading the manor…","正在载入庄园……","正在載入莊園……","屋敷を読み込み中…"],"클릭":["Click","左键","左鍵","クリック"],"우클릭":["R-click","右键","右鍵","右クリック"]};if(L!=='ko'){const i=({en:0,'zh-Hans':1,'zh-Hant':2,ja:3})[L],T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']];
   const langNames={en:'Language',ko:'언어','zh-Hans':'语言','zh-Hant':'語言',ja:'言語'};
   function control(kind){
     const wrap=document.createElement('label');wrap.className='locale-control';wrap.dataset[kind]='';
-    const text=document.createElement('span');text.textContent=langNames[canonical(L)]||'Language';
-    const select=document.createElement('select');select.setAttribute('aria-label',langNames[canonical(L)]||'Language');
-    for(const [v,t] of labels){const o=document.createElement('option');o.value=v;o.lang=v;o.textContent=t;o.selected=canonical(L)===v;select.append(o)}
+    const text=document.createElement('span');text.textContent=langNames[pick(L)]||'Language';
+    const select=document.createElement('select');select.setAttribute('aria-label',langNames[pick(L)]||'Language');
+    for(const [v,t] of labels){const o=document.createElement('option');o.value=v;o.lang=v;o.textContent=t;o.selected=pick(L)===v;select.append(o)}
     wrap.addEventListener('pointerdown',e=>e.stopPropagation());wrap.addEventListener('click',e=>e.stopPropagation());
     select.addEventListener('change',()=>{window.__setLang(select.value)});
     wrap.append(text,select);return wrap;
   }
   
-    window.__langs=el=>{el.classList.remove('langs');el.replaceChildren(control('title'))};
+    const mount=()=>{const hub=document.querySelector('.sheet.hub');if(hub&&!hub.querySelector('.locale-control')){const head=hub.querySelector('.sheet-h');head?head.after(control('hub')):hub.prepend(control('hub'))}};
+    if(document.querySelector('#stage')&&document.querySelector('#ui')){new MutationObserver(mount).observe(document.querySelector('#ui'),{childList:true,subtree:true});mount()}else window.__langs=el=>{el.classList.remove('langs');el.replaceChildren(control('title'))};
     
 
+
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=891058f7-locale5-theme"></script>
+<script type="module" src="game.bundle.js?v=bc8bc231"></script>
 <style id="manor-theme-style">
 #manorThemeControl{position:absolute;right:calc(14px + env(safe-area-inset-right));top:55px;z-index:30;display:none;align-items:center;gap:6px;padding:4px 6px;background:rgba(12,16,24,.92);border:1px solid #8993a4;border-radius:6px;color:#fff;font:700 12px/1.2 system-ui,sans-serif;pointer-events:auto}
 #app:has(#screen #goStart)>#manorThemeControl{display:flex}
