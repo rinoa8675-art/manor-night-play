@@ -297,7 +297,42 @@ function locale(){const w=words[(root.dataset.lang||root.lang||'en').toLowerCase
 document.getElementById('app').appendChild(document.getElementById('manorThemeControl'));apply(choice);locale();s.addEventListener('change',()=>apply(s.value));new MutationObserver(locale).observe(root,{attributes:true,attributeFilter:['lang','data-lang']});
 })();
 </script>
-
-
+<style id="title-options-style">
+/* 시작 화면 오른쪽 위의 테마·언어 단추. 예전 선택 상자 두 개(.locale-control[data-title], #manorThemeControl)를 대신한다 */
+.locale-control[data-title],#manorThemeControl{display:none!important}
+#opts{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:40;display:none;gap:12px;align-items:flex-start;pointer-events:none;font-family:BHS,'Manor Japanese','Manor Traditional',HY,"PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;font-size:15px;line-height:1}
+#app:has(#screen #goStart)>#opts{display:flex}
+#opts button{pointer-events:auto;font:inherit;margin:0;height:38px;padding:2px 14px 0;border:0;background:#10121f;color:#fff;white-space:nowrap;cursor:pointer}
+#opts .grp{display:flex;border:3px solid #000;box-shadow:3px 4px 0 #000;transform:skew(-6deg);background:#000}
+#opts .grp button+button{border-left:3px solid #000}
+#opts .grp button[aria-checked=true],#opts .menu button[aria-checked=true]{background:#ffe14a;color:#111}
+#opts .lang{position:relative}
+#opts .lang .grp button{background:#fff;color:#111;display:flex;align-items:center;gap:7px}
+#opts .lang svg{width:16px;height:16px;flex:none;margin-top:-2px}#opts .lang .arr{width:10px;height:7px;transition:transform .12s}
+#opts .lang.open .arr{transform:rotate(180deg)}
+#opts .menu{display:none;position:absolute;right:4px;top:48px;min-width:100%;flex-direction:column;border:3px solid #000;box-shadow:4px 5px 0 #000;background:#000;gap:2px}
+#opts .lang.open .menu{display:flex}
+#opts .menu button{height:40px;text-align:left;padding-right:22px}
+#opts button:focus-visible{outline:3px solid #ff5040;outline-offset:1px}
+@media(max-height:340px){#opts{top:calc(8px + env(safe-area-inset-top));font-size:14px}#opts button{height:36px}}
+</style>
+<script id="title-options-script">
+(()=>{const root=document.documentElement,app=document.getElementById('app'),sel=document.getElementById('manorTheme');
+const W={en:['Color theme','Pastel','Original','Language'],ko:['색상 테마','파스텔','원본','언어'],'zh-Hans':['色彩主题','柔和','原版','语言'],'zh-Hant':['色彩主題','柔和','原版','語言'],ja:['配色テーマ','パステル','オリジナル','言語']};
+const N=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']],L=W[window.__LANG]?window.__LANG:'en',w=W[L];
+const el=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;if(p)p.append(e);return e};
+const box=el('div','',app);box.id='opts';
+for(const t of['pointerdown','pointerup','touchstart','touchend','mousedown','click'])box.addEventListener(t,e=>e.stopPropagation());
+const th=el('div','grp',box);th.setAttribute('role','radiogroup');th.setAttribute('aria-label',w[0]);
+const tb=['pastel','original'].map((v,i)=>{const b=el('button','',th);b.type='button';b.setAttribute('role','radio');b.textContent=w[i+1];b.onclick=()=>{sel.value=v;sel.dispatchEvent(new Event('change'));mark()};return[v,b]});
+const mark=()=>tb.forEach(([v,b])=>b.setAttribute('aria-checked',root.dataset.manorTheme===v));mark();
+const lg=el('div','lang',box),b=el('button','',el('div','grp',lg)),menu=el('div','menu',lg);b.type='button';b.setAttribute('aria-label',w[3]);b.setAttribute('aria-haspopup','true');
+b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><ellipse cx="8" cy="8" rx="3" ry="6.8"/><path d="M1.2 8h13.6"/></svg><span></span><svg class="arr" viewBox="0 0 10 7" aria-hidden="true"><path d="M0 0h10L5 7z" fill="currentColor"/></svg>';
+b.children[1].textContent=N.find(n=>n[0]===L)[1];
+const open=o=>{lg.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};open(false);b.onclick=()=>open(!lg.classList.contains('open'));
+for(const[v,t]of N){const m=el('button','',menu);m.type='button';m.lang=v;m.textContent=t;m.setAttribute('role','menuitemradio');m.setAttribute('aria-checked',v===L);m.onclick=()=>v===L?open(false):window.__setLang(v)}menu.setAttribute('role','menu');
+document.addEventListener('pointerdown',()=>open(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+})();
+</script>
 </body>
 </html>
