@@ -257,6 +257,7 @@ body.mp #eye{top:calc(27px + env(safe-area-inset-top))}
 #guide{top:74px;max-width:min(370px,45%)}
 .card{max-height:98%;box-sizing:border-box}
 @media (max-height:360px),(orientation:portrait) and (max-width:360px){.card:not(.lobby){padding:6px 18px 9px}.card h1{font-size:30px}.card h2{margin:0 0 3px;font-size:17px}.card p{font-size:13.5px}.card .tips{margin-top:4px}.card .tips div{font-size:11.5px;line-height:1.22;padding:3px 6px}.card .tips div b{font-size:14px}.card .go{margin-top:5px}}
+.gcode.nm{letter-spacing:0;font-size:clamp(24px,calc(var(--q)*8),44px);padding:0 18px;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <style>html[data-lang=zh] *,html[data-lang=zh-hant] *,html[data-lang=ja] *{word-break:normal!important}.langs button{min-height:44px}
 .locale-control{display:flex;align-items:center;gap:8px;pointer-events:auto;color:#fff;background:rgba(17,24,39,.93);border:1px solid rgba(225,238,255,.72);border-radius:9px;padding:3px 8px;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap}
@@ -317,7 +318,7 @@ const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['z
 
 
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=5d113238"></script>
+<script type="module" src="game.bundle.js?v=1a26e50f"></script>
 <style id="manor-theme-style">
 #manorThemeControl{position:absolute;right:calc(14px + env(safe-area-inset-right));top:55px;z-index:30;display:none;align-items:center;gap:6px;padding:4px 6px;background:rgba(12,16,24,.92);border:1px solid #8993a4;border-radius:6px;color:#fff;font:700 12px/1.2 system-ui,sans-serif;pointer-events:auto}
 #app:has(#screen #goStart)>#manorThemeControl{display:flex}
