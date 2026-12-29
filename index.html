@@ -250,8 +250,13 @@ body.mp #eye{top:calc(27px + env(safe-area-inset-top))}
 /* 확대 컷이 떠 있는 동안 가운데 글은 왼쪽으로 비켜 서고, 겹치는 글은 서로 자리를 내준다 */
 .banner,#guide{transition-property:opacity,transform,left,top}
 #app:has(.panels:not(.wait)) .banner{left:27%}#app:has(.panels:not(.wait)) #guide:not(.low){left:29%;max-width:36%}
-#hud:has(#banner.show) #guide:not(.low){top:calc(17% + 64px)}
+#hud:has(#banner.show) #guide:not(.low){top:calc(17% + 66px)}
 #hud:has(#bUse.show) #toast{bottom:148px}
+/* 긴 말(영어·일본어)에서도 단추끼리 덮지 않는다: 쓰기 단추는 두 줄까지, 안내 글은 어둠 표시 아래·작은 지도 왼쪽에 */
+#bUse{max-width:152px;height:auto;min-height:44px;line-height:1.1;white-space:normal}html:not([data-lang=ko]) #bUse{font-size:14px}
+#guide{top:74px;max-width:min(370px,45%)}
+.card{max-height:98%;box-sizing:border-box}
+@media (max-height:360px),(orientation:portrait) and (max-width:360px){.card:not(.lobby){padding:6px 18px 9px}.card h1{font-size:30px}.card h2{margin:0 0 3px;font-size:17px}.card p{font-size:13.5px}.card .tips{margin-top:4px}.card .tips div{font-size:11.5px;line-height:1.22;padding:3px 6px}.card .tips div b{font-size:14px}.card .go{margin-top:5px}}
 </style>
 <style>html[data-lang=zh] *,html[data-lang=zh-hant] *,html[data-lang=ja] *{word-break:normal!important}.langs button{min-height:44px}
 .locale-control{display:flex;align-items:center;gap:8px;pointer-events:auto;color:#fff;background:rgba(17,24,39,.93);border:1px solid rgba(225,238,255,.72);border-radius:9px;padding:3px 8px;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap}
@@ -312,7 +317,7 @@ const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['z
 
 
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=9ab19fb5"></script>
+<script type="module" src="game.bundle.js?v=5d113238"></script>
 <style id="manor-theme-style">
 #manorThemeControl{position:absolute;right:calc(14px + env(safe-area-inset-right));top:55px;z-index:30;display:none;align-items:center;gap:6px;padding:4px 6px;background:rgba(12,16,24,.92);border:1px solid #8993a4;border-radius:6px;color:#fff;font:700 12px/1.2 system-ui,sans-serif;pointer-events:auto}
 #app:has(#screen #goStart)>#manorThemeControl{display:flex}
