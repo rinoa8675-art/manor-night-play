@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b3121f'/%3E%3Cpath d='M7 25V13l9-7 9 7v12z' fill='%2306060b'/%3E%3Cpath d='M13 25v-7h6v7z' fill='%23ffe14a'/%3E%3C/svg%3E">
 <title>저택의 밤 · Manor Night</title>
 <meta name="description" content="숨어라. 그리고 한 놈씩. 저택에 들어온 암살자들을 피해 숨고, 뒤에서 처리하는 만화풍 1인칭 잠입 게임. 혼자, 또는 최대 4명이 함께.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://rinoa8675-art.github.io/manor-night-play/">
@@ -245,6 +246,13 @@ body.mp #eye{top:calc(27px + env(safe-area-inset-top))}
 .gtip{margin-top:6px;font:600 clamp(11px,calc(var(--q)*3),13.5px)/1.45 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#dfe5ff;text-shadow:0 1px 0 #000}.gtip b{color:#ffe14a;word-break:break-all;user-select:text;-webkit-user-select:text}
 .go.multi.near{margin-left:12px}#goBack{background:#16182a;color:#fff}
 </style>
+<style>
+/* 확대 컷이 떠 있는 동안 가운데 글은 왼쪽으로 비켜 서고, 겹치는 글은 서로 자리를 내준다 */
+.banner,#guide{transition-property:opacity,transform,left,top}
+#app:has(.panels:not(.wait)) .banner{left:27%}#app:has(.panels:not(.wait)) #guide:not(.low){left:29%;max-width:36%}
+#hud:has(#banner.show) #guide:not(.low){top:calc(17% + 64px)}
+#hud:has(#bUse.show) #toast{bottom:148px}
+</style>
 <style>html[data-lang=zh] *,html[data-lang=zh-hant] *,html[data-lang=ja] *{word-break:normal!important}.langs button{min-height:44px}
 .locale-control{display:flex;align-items:center;gap:8px;pointer-events:auto;color:#fff;background:rgba(17,24,39,.93);border:1px solid rgba(225,238,255,.72);border-radius:9px;padding:3px 8px;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap}
 .locale-control select{min-height:44px;max-width:180px;padding:4px 8px;color:white;background:#273449;border:1px solid #94a3b8;border-radius:6px;font:600 14px/1.2 system-ui,'Microsoft YaHei','Yu Gothic',sans-serif}
@@ -304,7 +312,7 @@ const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['z
 
 
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=bc8bc231"></script>
+<script type="module" src="game.bundle.js?v=0bacbd80"></script>
 <style id="manor-theme-style">
 #manorThemeControl{position:absolute;right:calc(14px + env(safe-area-inset-right));top:55px;z-index:30;display:none;align-items:center;gap:6px;padding:4px 6px;background:rgba(12,16,24,.92);border:1px solid #8993a4;border-radius:6px;color:#fff;font:700 12px/1.2 system-ui,sans-serif;pointer-events:auto}
 #app:has(#screen #goStart)>#manorThemeControl{display:flex}
